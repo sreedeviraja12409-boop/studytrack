@@ -7,6 +7,18 @@ A student management application with roster CRUD operations, sorting, searching
 
 This project is a beginner-friendly FastAPI full-stack application.
 
+## Running the Application
+
+1. Create and activate the Python virtual environment.
+2. Install the dependencies from `backend/requirements.txt`.
+3. Start the FastAPI application.
+4. Open the application in the browser.
+
+The API documentation is available through the FastAPI Swagger UI at `/docs`.
+
+
+
+
 ## Structure
 
 - `backend/` - FastAPI server and database code
