@@ -1,3 +1,8 @@
+#StudyTrack
+
+A student management application with roster CRUD operations, sorting, searching, reporting, and an AI Helper module.
+
+
 # Student Dashboard
 
 This project is a beginner-friendly FastAPI full-stack application.
@@ -152,6 +157,14 @@ The app automatically creates the SQLite database file `studytrack.db` and table
 - Binary Search requires the list to be sorted by the search field because it decides whether to search left or right based on ordered comparisons, and that logic only works if the values are in sorted order.
 - CORS is configured to allow `http://localhost:5500` explicitly.
 - Frontend fetch calls can use relative URLs like `/students/` because the frontend is served from the same server.
+
+## AI Helper
+
+The AI Helper provides:
+- Note summarization
+- Semantic search over study notes
+
+
 
 ## AI Helper Prompt Example
 
