@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyTrack Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">StudyTrack • Student Management</p>
+        <h1>Keep every learner organized and inspired.</h1>
+        <p class="hero-text">
+          Create a calm, polished view of your student roster with thoughtful controls and a modern workspace.
+        </p>
+      </div>
+
+      <nav class="hero-card" aria-label="Dashboard sections">
+        <a href="#roster-list">View Roster</a>
+        <a href="#student-form">Add Student</a>
+        <a href="#assistant-panel">AI Helper</a>
+      </nav>
+
+      <div class="hero-card" aria-label="Dashboard highlights">
+        <div class="stat">
+          <span class="stat-label">Roster</span>
+          <strong id="roster-count">0 students</strong>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Status</span>
+          <strong>Live & ready</strong>
+        </div>
+      </div>
+    </header>
+
+    <div id="error-banner" class="hidden" role="alert"></div>
+
+    <main class="dashboard-grid">
+      <section id="roster-list" class="panel">
+        <div class="panel-heading">
+          <div>
+            <p class="section-kicker">Live roster</p>
+            <h2>Student roster</h2>
+          </div>
+          <span class="pill">Updated in real time</span>
+        </div>
+        <div id="student-cards" class="card-grid"></div>
+      </section>
+
+      <aside class="panel form-panel">
+        <div class="panel-heading compact">
+          <div>
+            <p class="section-kicker">Add student</p>
+            <h2>New profile</h2>
+          </div>
+        </div>
+        <form id="student-form">
+          <div class="form-group">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" required />
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required />
+          </div>
+
+          <div class="form-group">
+            <label for="age">Age</label>
+            <input type="number" id="age" name="age" min="1" required />
+          </div>
+
+          <button type="submit">Add Student</button>
+        </form>
+      </aside>
+    </main>
+
+    <section id="assistant-panel" class="panel assistant-panel">
+      <div class="panel-heading assistant-header-row">
+        <div class="assistant-header-group">
+          <div class="assistant-avatar" aria-label="Tutor avatar">
+            <div class="assistant-avatar-inner">🎓</div>
+          </div>
+          <div>
+            <p class="section-kicker">AI Tutor</p>
+            <h2>Study note assistant</h2>
+          </div>
+        </div>
+        <span class="status-pill"><span class="status-dot"></span> Online</span>
+      </div>
+
+      <div class="assistant-grid">
+        <div class="assistant-card">
+          <div class="field-header">
+            <span aria-hidden="true">📝</span>
+            <label for="assistant-notes">Notes to summarize</label>
+          </div>
+          <textarea id="assistant-notes" rows="6" placeholder="Paste study notes here..."></textarea>
+          <button id="summarize-button" type="button" class="assistant-button">✨ Summarize Notes</button>
+          <div id="assistant-summary" class="assistant-output assistant-empty">
+            <div class="empty-assistant-state">
+              <span aria-hidden="true">🤖</span>
+              <p>Your AI tutor summary will appear here.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="assistant-card">
+          <div class="field-header">
+            <span aria-hidden="true">🔎</span>
+            <label for="assistant-query">Search query</label>
+          </div>
+          <input id="assistant-query" type="text" placeholder="Search notes by topic or keyword" />
+          <button id="search-button" type="button" class="assistant-button secondary">🔍 Search Notes</button>
+          <div id="assistant-search-results" class="assistant-output assistant-empty">
+            <div class="empty-assistant-state">
+              <span aria-hidden="true">📚</span>
+              <p>Search matching notes by topic, keyword, or concept.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 StudyTrack Management System</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
