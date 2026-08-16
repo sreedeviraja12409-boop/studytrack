@@ -126,7 +126,7 @@ The app automatically creates the SQLite database file `studytrack.db` and table
 
 - These endpoints are served from the same FastAPI application launched with `uvicorn backend.main:app --reload`.
 
-### Assistant endpoints
+### Additional endpoints
 
 - `POST /assistant/summarize`
   - Request body: `{"text": "string"}`
@@ -134,6 +134,7 @@ The app automatically creates the SQLite database file `studytrack.db` and table
 
 - `GET /students/{student_id}/course-count`
   - Response body: `{"student_id": integer, "course_count": integer}`
+  - The course count is computed as a database aggregate using SQLAlchemy `func.count(Course.id)` with `scalar()`, rather than fetching all courses and using Python `len()`.
 
 - `PATCH /students/{student_id}`
   - Request body: partial student fields, e.g. `{"name": "string"}` or `{"age": integer}`

@@ -9,8 +9,9 @@ def get_student(db: Session, student_id: int) -> Student | None:
     return db.query(Student).filter(Student.id == student_id).first()
 
 def get_student_course_count(db: Session, student_id: int) -> int:
-    return db.query(func.count(Course.id)).filter(Course.student_id == student_id).scalar_one()
-
+    return db.query(func.count(Course.id)).filter(
+        Course.student_id == student_id
+    ).scalar()
 
 def get_students(db: Session, min_age: int | None = None) -> list[Student]:
     query = db.query(Student)
